@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เสือไหหลำ นครสวรรค์ - ตรุษจีนปากน้ำโพ</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&amp;family=Ma+Shan+Zheng&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 10px #ffd700); }
+      50% { filter: drop-shadow(0 0 30px #ff6b35); }
+    }
+    @keyframes lanternSwing {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes tigerPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .float-animation { animation: float 4s ease-in-out infinite; }
+    .glow-animation { animation: glow 2s ease-in-out infinite; }
+    .lantern-swing { animation: lanternSwing 3s ease-in-out infinite; }
+    .shimmer-text {
+      background: linear-gradient(90deg, #ffd700, #ff6b35, #ffd700, #ff6b35);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+    }
+    .tiger-pulse { animation: tigerPulse 2s ease-in-out infinite; }
+    .chinese-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23ffd70020' stroke-width='1'/%3E%3C/svg%3E");
+    }
+    .dragon-border {
+      border-image: linear-gradient(45deg, #ffd700, #c41e3a, #ffd700) 1;
+    }
+    .glass-card {
+      background: rgba(139, 0, 0, 0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+    }
+    .noto-thai { font-family: 'Noto Sans Thai', sans-serif; }
+    .chinese-font { font-family: 'Ma Shan Zheng', cursive; }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #1a0a0a; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#ffd700, #c41e3a); border-radius: 4px; }
+    
+    /* Page transitions */
+    .page-enter { animation: pageEnter 0.5s ease-out forwards; }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .page-exit { animation: pageExit 0.3s ease-in forwards; }
+    @keyframes pageExit {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(-50px); }
+    }
+    .img1 img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full noto-thai">
+  <div id="app" class="h-full w-full overflow-auto bg-gradient-to-br from-[#1a0a0a] via-[#2d0a0a] to-[#1a0a0a] chinese-pattern"><!-- Decorative Lanterns -->
+   <div class="fixed top-4 left-4 z-50 lantern-swing">
+    <svg width="40" height="60" viewbox="0 0 40 60" class="glow-animation"><ellipse cx="20" cy="30" rx="15" ry="20" fill="#c41e3a" /> <ellipse cx="20" cy="30" rx="12" ry="17" fill="#ff4444" /> <rect x="15" y="5" width="10" height="8" fill="#ffd700" /> <line x1="20" y1="50" x2="20" y2="58" stroke="#ffd700" stroke-width="2" /> <text x="20" y="35" text-anchor="middle" fill="#ffd700" font-size="12" class="chinese-font">
+      福
+     </text>
+    </svg>
+   </div>
+   <div class="fixed top-4 right-4 z-50 lantern-swing" style="animation-delay: 0.5s;">
+    <svg width="40" height="60" viewbox="0 0 40 60" class="glow-animation"><ellipse cx="20" cy="30" rx="15" ry="20" fill="#c41e3a" /> <ellipse cx="20" cy="30" rx="12" ry="17" fill="#ff4444" /> <rect x="15" y="5" width="10" height="8" fill="#ffd700" /> <line x1="20" y1="50" x2="20" y2="58" stroke="#ffd700" stroke-width="2" /> <text x="20" y="35" text-anchor="middle" fill="#ffd700" font-size="12" class="chinese-font">
+      春
+     </text>
+    </svg>
+   </div><!-- Navigation Dots -->
+   <div class="fixed right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-3"><button onclick="goToPage(0)" class="nav-dot w-3 h-3 rounded-full bg-yellow-600 hover:bg-yellow-400 transition-all hover:scale-150" title="หน้าแรก"></button> <button onclick="goToPage(1)" class="nav-dot w-3 h-3 rounded-full bg-yellow-600 hover:bg-yellow-400 transition-all hover:scale-150" title="ประวัติเสือไหหลำ"></button> <button onclick="goToPage(2)" class="nav-dot w-3 h-3 rounded-full bg-yellow-600 hover:bg-yellow-400 transition-all hover:scale-150" title="ชมรมลูกหลานไหหลำ"></button> <button onclick="goToPage(3)" class="nav-dot w-3 h-3 rounded-full bg-yellow-600 hover:bg-yellow-400 transition-all hover:scale-150" title="การแสดง"></button> <button onclick="goToPage(4)" class="nav-dot w-3 h-3 rounded-full bg-yellow-600 hover:bg-yellow-400 transition-all hover:scale-150" title="ตรุษจีนนครสวรรค์"></button> <button onclick="goToPage(5)" class="nav-dot w-3 h-3 rounded-full bg-yellow-600 hover:bg-yellow-400 transition-all hover:scale-150" title="แกลเลอรี่"></button>
+   </div><!-- Main Content Container -->
+   <div id="content-container" class="min-h-full w-full"><!-- Page 0: Hero -->
+    <section id="page-0" class="page min-h-full w-full flex flex-col items-center justify-center p-8 relative"><!-- Tiger SVG Hero -->
+     <div class="tiger-pulse mb-8">
+      <svg viewbox="0 0 400 300" class="w-64 h-48 md:w-96 md:h-72 glow-animation"><!-- Background circle --> <circle cx="200" cy="150" r="140" fill="url(#tigerGradient)" opacity="0.3" /> <!-- Tiger head outline --> <ellipse cx="200" cy="150" rx="100" ry="90" fill="#ff8c00" stroke="#ffd700" stroke-width="3" /> <!-- Tiger stripes --> <path d="M150 100 Q160 120 145 140" stroke="#1a0a0a" stroke-width="8" fill="none" stroke-linecap="round" /> <path d="M130 130 Q145 145 125 165" stroke="#1a0a0a" stroke-width="6" fill="none" stroke-linecap="round" /> <path d="M250 100 Q240 120 255 140" stroke="#1a0a0a" stroke-width="8" fill="none" stroke-linecap="round" /> <path d="M270 130 Q255 145 275 165" stroke="#1a0a0a" stroke-width="6" fill="none" stroke-linecap="round" /> <!-- Forehead stripe --> <path d="M200 80 L200 110" stroke="#1a0a0a" stroke-width="10" stroke-linecap="round" /> <path d="M185 85 L190 105" stroke="#1a0a0a" stroke-width="6" stroke-linecap="round" /> <path d="M215 85 L210 105" stroke="#1a0a0a" stroke-width="6" stroke-linecap="round" /> <!-- Eyes --> <ellipse cx="160" cy="140" rx="20" ry="15" fill="#fff" /> <ellipse cx="240" cy="140" rx="20" ry="15" fill="#fff" /> <circle cx="160" cy="140" r="10" fill="#1a0a0a" /> <circle cx="240" cy="140" r="10" fill="#1a0a0a" /> <circle cx="163" cy="137" r="4" fill="#fff" /> <circle cx="243" cy="137" r="4" fill="#fff" /> <!-- Nose --> <path d="M200 160 L190 175 L200 180 L210 175 Z" fill="#ff6b6b" /> <!-- Mouth --> <path d="M200 180 Q200 195 185 200" stroke="#1a0a0a" stroke-width="3" fill="none" /> <path d="M200 180 Q200 195 215 200" stroke="#1a0a0a" stroke-width="3" fill="none" /> <!-- Whiskers --> <line x1="140" y1="170" x2="100" y2="165" stroke="#1a0a0a" stroke-width="2" /> <line x1="140" y1="180" x2="95" y2="185" stroke="#1a0a0a" stroke-width="2" /> <line x1="140" y1="190" x2="100" y2="200" stroke="#1a0a0a" stroke-width="2" /> <line x1="260" y1="170" x2="300" y2="165" stroke="#1a0a0a" stroke-width="2" /> <line x1="260" y1="180" x2="305" y2="185" stroke="#1a0a0a" stroke-width="2" /> <line x1="260" y1="190" x2="300" y2="200" stroke="#1a0a0a" stroke-width="2" /> <!-- Ears --> <path d="M120 80 Q130 50 160 70" fill="#ff8c00" stroke="#ffd700" stroke-width="2" /> <path d="M130 75 Q140 60 155 72" fill="#ffb6c1" /> <path d="M280 80 Q270 50 240 70" fill="#ff8c00" stroke="#ffd700" stroke-width="2" /> <path d="M270 75 Q260 60 245 72" fill="#ffb6c1" /> <!-- Chinese character on forehead --> <text x="200" y="100" text-anchor="middle" fill="#ffd700" font-size="24" class="chinese-font">
+        王
+       </text> <defs>
+        <radialgradient id="tigerGradient" cx="50%" cy="50%" r="50%">
+         <stop offset="0%" style="stop-color:#ffd700;stop-opacity:1" />
+         <stop offset="100%" style="stop-color:#c41e3a;stop-opacity:1" />
+        </radialgradient>
+       </defs>
+      </svg>
+     </div>
+     <h1 id="main-title" class="text-4xl md:text-6xl lg:text-7xl font-bold text-center shimmer-text mb-4">เสือไหหลำ นครสวรรค์</h1>
+     <p class="chinese-font text-3xl md:text-5xl text-yellow-400 mb-4">海南虎舞</p>
+     <h2 id="subtitle" class="text-xl md:text-2xl text-yellow-200 text-center mb-8">ชมรมลูกหลานไหหลำปากน้ำโพ</h2>
+     <div class="glass-card rounded-2xl p-6 max-w-2xl text-center">
+      <p class="text-yellow-100 text-lg leading-relaxed">🐯 สืบสานมรดกทางวัฒนธรรมจีนไหหลำ 🐯<br>
+        การแสดงเสือไหหลำอันเลื่องชื่อแห่งงานตรุษจีนนครสวรรค์<br>
+        ประเพณีที่สืบทอดมากว่า 100 ปี</p>
+     </div><button onclick="nextPage()" class="mt-8 px-8 py-4 bg-gradient-to-r from-red-700 to-red-900 hover:from-red-600 hover:to-red-800 text-yellow-100 rounded-full font-semibold text-lg transition-all transform hover:scale-105 shadow-lg shadow-red-900/50 flex items-center gap-2"> เริ่มต้นการเดินทาง 
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+      </svg></button> <!-- Scroll indicator -->
+     <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 float-animation">
+      <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+     </div>
+    </section><!-- Page 1: History -->
+    <section id="page-1" class="page min-h-full w-full p-8 hidden">
+     <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-8"><button onclick="prevPage()" class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-600 to-yellow-700 hover:from-yellow-500 hover:to-yellow-600 text-white rounded-full transition-all transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+        </svg> ย้อนกลับ </button>
+       <h2 class="text-3xl md:text-4xl font-bold text-yellow-400 text-center">ประวัติเสือไหหลำ</h2><button onclick="nextPage()" class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white rounded-full transition-all transform hover:scale-105"> ถัดไป 
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg></button>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8"><!-- Left Column -->
+       <div class="space-y-6">
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-2xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-3xl">🏝️</span> ต้นกำเนิดจากเกาะไหหลำ</h3>
+         <p class="text-yellow-100 leading-relaxed">การเชิดเสือไหหลำ (海南虎舞) มีต้นกำเนิดจากเกาะไหหลำ มณฑลทางใต้ของประเทศจีน ซึ่งเป็นศิลปะการแสดงพื้นบ้านที่สืบทอดกันมานานกว่า <strong class="text-yellow-400">300 ปี</strong></p>
+         <p class="text-yellow-100 leading-relaxed mt-3">ชาวไหหลำมีความเชื่อว่า "เสือ" เป็นสัตว์ศักดิ์สิทธิ์ที่มีพลังในการ <span class="text-red-400 font-semibold">ขับไล่สิ่งชั่วร้าย</span> และ <span class="text-green-400 font-semibold">นำความเป็นสิริมงคล</span> มาสู่ผู้คน</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-2xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-3xl">⚡</span> ความแตกต่างจากสิงโต</h3>
+         <ul class="text-yellow-100 space-y-3">
+          <li class="flex items-start gap-2"><span class="text-red-400 text-xl">▸</span> <span><strong>ท่าทาง:</strong> เสือไหหลำมีท่าทางดุดัน รุนแรง สง่างาม แสดงถึงอำนาจและความแข็งแกร่ง</span></li>
+          <li class="flex items-start gap-2"><span class="text-red-400 text-xl">▸</span> <span><strong>หัวเสือ:</strong> มีลักษณะเฉพาะ หน้าผากมีอักษร "王" (หวัง) แปลว่า "ราชา"</span></li>
+          <li class="flex items-start gap-2"><span class="text-red-400 text-xl">▸</span> <span><strong>ลวดลาย:</strong> ตัวเสือมีลายทางสีดำบนพื้นเหลืองส้ม ตามลักษณะเสือจริง</span></li>
+          <li class="flex items-start gap-2"><span class="text-red-400 text-xl">▸</span> <span><strong>จังหวะ:</strong> ใช้ฆ้อง กลอง ฉาบ ในจังหวะเร้าใจ ต่างจากสิงโตที่นุ่มนวลกว่า</span></li>
+         </ul>
+        </div>
+       </div><!-- Right Column -->
+       <div class="space-y-6">
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-2xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-3xl">🚢</span> การเดินทางสู่สยาม</h3>
+         <p class="text-yellow-100 leading-relaxed">ในช่วงรัชกาลที่ 4-5 ชาวจีนไหหลำได้อพยพเข้ามาตั้งรกรากในประเทศไทย โดยเฉพาะบริเวณ <strong class="text-yellow-400">ปากน้ำโพ นครสวรรค์</strong> ซึ่งเป็นเมืองท่าการค้าสำคัญริมแม่น้ำเจ้าพระยา</p>
+         <p class="text-yellow-100 leading-relaxed mt-3">พวกเขาได้นำศิลปวัฒนธรรมการเชิดเสือติดตัวมาด้วย และสืบสานประเพณีนี้ อย่างต่อเนื่องมาจนถึงปัจจุบัน นับเป็นเวลากว่า <strong class="text-yellow-400">100 ปี</strong></p>
+        </div><!-- Tiger illustration -->
+        <div class="img1"><img src="img/LINE_ALBUM_2369_260302_1.jpg" alt=""></div>
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-2xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-3xl">👑</span> ความหมายอักษร "王"</h3>
+         <p class="text-yellow-100 leading-relaxed">อักษร <span class="chinese-font text-4xl text-yellow-400">王</span> (หวัง) บนหน้าผากเสือ หมายถึง "ราชา" หรือ "จ้าวป่า" ซึ่งเป็นสัญลักษณ์แห่งอำนาจและความยิ่งใหญ่ของเสือในป่า</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Page 2: Club Info -->
+    <section id="page-2" class="page min-h-full w-full p-8 hidden">
+     <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-8"><button onclick="prevPage()" class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-600 to-yellow-700 hover:from-yellow-500 hover:to-yellow-600 text-white rounded-full transition-all transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+        </svg> ย้อนกลับ </button>
+       <h2 class="text-3xl md:text-4xl font-bold text-yellow-400 text-center">ชมรมลูกหลานไหหลำปากน้ำโพ</h2><button onclick="nextPage()" class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white rounded-full transition-all transform hover:scale-105"> ถัดไป 
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg></button>
+      </div><!-- Club Logo SVG -->
+      <div class="flex justify-center mb-8">
+       <div class="glass-card rounded-full p-8 tiger-pulse">
+        <svg viewbox="0 0 200 200" class="w-40 h-40"><circle cx="100" cy="100" r="95" fill="none" stroke="#ffd700" stroke-width="3" /> <circle cx="100" cy="100" r="85" fill="#8b0000" opacity="0.5" /> <!-- Tiger face simplified --> <circle cx="100" cy="90" r="50" fill="#ff8c00" /> <path d="M70 70 Q80 50 95 65" fill="#ff8c00" /> <path d="M130 70 Q120 50 105 65" fill="#ff8c00" /> <circle cx="85" cy="85" r="10" fill="#fff" /> <circle cx="115" cy="85" r="10" fill="#fff" /> <circle cx="85" cy="85" r="5" fill="#1a0a0a" /> <circle cx="115" cy="85" r="5" fill="#1a0a0a" /> <path d="M100 95 L95 105 L100 108 L105 105 Z" fill="#ff6b6b" /> <text x="100" y="80" text-anchor="middle" fill="#1a0a0a" font-size="14" class="chinese-font">
+          王
+         </text> <text x="100" y="165" text-anchor="middle" fill="#ffd700" font-size="10" class="noto-thai font-bold">
+          ชมรมลูกหลานไหหลำ
+         </text> <text x="100" y="180" text-anchor="middle" fill="#ffd700" font-size="9" class="noto-thai">
+          ปากน้ำโพ
+         </text>
+        </svg>
+       </div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+       <div class="glass-card rounded-2xl p-6">
+        <div class="text-5xl mb-4 text-center">
+         🏛️
+        </div>
+        <h3 class="text-xl font-bold text-yellow-300 mb-3 text-center">ความเป็นมา</h3>
+        <p class="text-yellow-100 text-sm leading-relaxed">ชมรมลูกหลานไหหลำปากน้ำโพ ก่อตั้งขึ้นโดยลูกหลานชาวจีนไหหลำที่อพยพมาตั้งรกราก ในพื้นที่ปากน้ำโพ จังหวัดนครสวรรค์ มีจุดประสงค์เพื่อสืบสานและอนุรักษ์ วัฒนธรรมประเพณีดั้งเดิมของบรรพบุรุษ</p>
+       </div>
+       <div class="glass-card rounded-2xl p-6">
+        <div class="text-5xl mb-4 text-center">
+         🎯
+        </div>
+        <h3 class="text-xl font-bold text-yellow-300 mb-3 text-center">วัตถุประสงค์</h3>
+        <ul class="text-yellow-100 text-sm space-y-2">
+         <li>• สืบสานศิลปะการเชิดเสือไหหลำ</li>
+         <li>• ถ่ายทอดความรู้สู่คนรุ่นใหม่</li>
+         <li>• เผยแพร่วัฒนธรรมจีนไหหลำ</li>
+         <li>• สร้างความสามัคคีในชุมชน</li>
+         <li>• อนุรักษ์ประเพณีตรุษจีน</li>
+        </ul>
+       </div>
+       <div class="glass-card rounded-2xl p-6">
+        <div class="text-5xl mb-4 text-center">
+         👥
+        </div>
+        <h3 class="text-xl font-bold text-yellow-300 mb-3 text-center">สมาชิก</h3>
+        <p class="text-yellow-100 text-sm leading-relaxed">สมาชิกประกอบด้วยลูกหลานชาวไหหลำทุกเพศทุกวัย ตั้งแต่เด็กเล็กจนถึงผู้อาวุโส ที่มีใจรักในศิลปวัฒนธรรม โดยมีการฝึกซ้อมอย่างสม่ำเสมอตลอดทั้งปี เพื่อเตรียมพร้อมสำหรับการแสดงในงานตรุษจีน</p>
+       </div>
+      </div><!-- Timeline -->
+      <div class="mt-8 glass-card rounded-2xl p-6">
+       <h3 class="text-2xl font-bold text-yellow-300 mb-6 text-center">เส้นทางแห่งการสืบสาน</h3>
+       <div class="flex flex-wrap justify-center gap-4">
+        <div class="flex flex-col items-center">
+         <div class="w-16 h-16 rounded-full bg-red-800 flex items-center justify-center text-yellow-400 font-bold text-lg border-2 border-yellow-500">
+          ร.5
+         </div>
+         <p class="text-yellow-200 text-sm mt-2 text-center">ชาวไหหลำ<br>
+          อพยพเข้ามา</p>
+        </div>
+        <div class="text-yellow-500 text-2xl self-center">
+         →
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-16 h-16 rounded-full bg-red-800 flex items-center justify-center text-yellow-400 font-bold border-2 border-yellow-500">
+          1950
+         </div>
+         <p class="text-yellow-200 text-sm mt-2 text-center">เริ่มจัดตั้ง<br>
+          คณะเชิดเสือ</p>
+        </div>
+        <div class="text-yellow-500 text-2xl self-center">
+         →
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-16 h-16 rounded-full bg-red-800 flex items-center justify-center text-yellow-400 font-bold border-2 border-yellow-500">
+          2000
+         </div>
+         <p class="text-yellow-200 text-sm mt-2 text-center">ก่อตั้งชมรม<br>
+          อย่างเป็นทางการ</p>
+        </div>
+        <div class="text-yellow-500 text-2xl self-center">
+         →
+        </div>
+        <div class="flex flex-col items-center">
+         <div class="w-16 h-16 rounded-full bg-red-800 flex items-center justify-center text-yellow-400 font-bold border-2 border-yellow-500 glow-animation">
+          Now
+         </div>
+         <p class="text-yellow-200 text-sm mt-2 text-center">สืบสาน<br>
+          สู่รุ่นต่อไป</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Page 3: Performance -->
+    <section id="page-3" class="page min-h-full w-full p-8 hidden">
+     <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-8"><button onclick="prevPage()" class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-600 to-yellow-700 hover:from-yellow-500 hover:to-yellow-600 text-white rounded-full transition-all transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+        </svg> ย้อนกลับ </button>
+       <h2 class="text-3xl md:text-4xl font-bold text-yellow-400 text-center">การแสดงเสือไหหลำ</h2><button onclick="nextPage()" class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white rounded-full transition-all transform hover:scale-105"> ถัดไป 
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg></button>
+      </div><!-- Performance Elements Grid -->
+      <div class="grid md:grid-cols-2 gap-8"><!-- Tiger Costume -->
+       <div class="glass-card rounded-2xl p-6">
+        <h3 class="text-2xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-3xl">🎭</span> องค์ประกอบการแสดง</h3>
+        <div class="space-y-4">
+         <div class="flex items-start gap-4 p-4 bg-black/20 rounded-xl">
+          <div class="flex-shrink-0">
+           <svg viewbox="0 0 60 60" class="w-14 h-14"><circle cx="30" cy="30" r="28" fill="#ff8c00" stroke="#ffd700" stroke-width="2" /> <text x="30" y="25" text-anchor="middle" fill="#1a0a0a" font-size="12" class="chinese-font">
+             王
+            </text> <circle cx="22" cy="30" r="5" fill="#fff" /> <circle cx="38" cy="30" r="5" fill="#fff" /> <circle cx="22" cy="30" r="2" fill="#000" /> <circle cx="38" cy="30" r="2" fill="#000" /> <path d="M30 38 L27 43 L30 45 L33 43 Z" fill="#ff6b6b" />
+           </svg>
+          </div>
+          <div>
+           <h4 class="text-yellow-400 font-semibold">หัวเสือ (虎头)</h4>
+           <p class="text-yellow-100 text-sm">ทำจากไม้และผ้า ประดับด้วยสีสันสดใส มีอักษร "王" บนหน้าผาก น้ำหนักประมาณ 5-8 กก.</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4 p-4 bg-black/20 rounded-xl">
+          <div class="flex-shrink-0">
+           <svg viewbox="0 0 60 60" class="w-14 h-14"><rect x="10" y="10" width="40" height="40" rx="5" fill="#ff8c00" /> <line x1="15" y1="15" x2="15" y2="45" stroke="#1a0a0a" stroke-width="4" /> <line x1="25" y1="15" x2="25" y2="45" stroke="#1a0a0a" stroke-width="4" /> <line x1="35" y1="15" x2="35" y2="45" stroke="#1a0a0a" stroke-width="4" /> <line x1="45" y1="15" x2="45" y2="45" stroke="#1a0a0a" stroke-width="4" />
+           </svg>
+          </div>
+          <div>
+           <h4 class="text-yellow-400 font-semibold">ตัวเสือ (虎身)</h4>
+           <p class="text-yellow-100 text-sm">ผ้าสีเหลืองส้มลายทางดำ คลุมผู้เชิด 2 คน (หัวและหาง) ยาวประมาณ 3-4 เมตร</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4 p-4 bg-black/20 rounded-xl">
+          <div class="flex-shrink-0">
+           <svg viewbox="0 0 60 60" class="w-14 h-14"><circle cx="30" cy="30" r="25" fill="#8b4513" stroke="#ffd700" stroke-width="2" /> <circle cx="30" cy="30" r="20" fill="#654321" /> <circle cx="30" cy="30" r="5" fill="#ffd700" />
+           </svg>
+          </div>
+          <div>
+           <h4 class="text-yellow-400 font-semibold">กลอง (鼓)</h4>
+           <p class="text-yellow-100 text-sm">ให้จังหวะหลักของการแสดง ตีด้วยไม้กลอง สร้างเสียงทุ้มทำให้เร้าใจ</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4 p-4 bg-black/20 rounded-xl">
+          <div class="flex-shrink-0">
+           <svg viewbox="0 0 60 60" class="w-14 h-14"><circle cx="30" cy="30" r="22" fill="#ffd700" stroke="#b8860b" stroke-width="3" /> <circle cx="30" cy="30" r="5" fill="#b8860b" />
+           </svg>
+          </div>
+          <div>
+           <h4 class="text-yellow-400 font-semibold">ฆ้องและฉาบ (锣钹)</h4>
+           <p class="text-yellow-100 text-sm">สร้างเสียงดังกังวาน ประสานกับกลอง เพิ่มความตื่นเต้นให้การแสดง</p>
+          </div>
+         </div>
+        </div>
+       </div><!-- Performance Moves -->
+       <div class="glass-card rounded-2xl p-6">
+        <h3 class="text-2xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-3xl">💃</span> ท่าการแสดง</h3>
+        <div class="space-y-4">
+         <div class="p-4 bg-black/20 rounded-xl border-l-4 border-red-500">
+          <h4 class="text-yellow-400 font-semibold">🐯 ท่าออกจากถ้ำ</h4>
+          <p class="text-yellow-100 text-sm">เสือค่อยๆ โผล่ออกมา สำรวจรอบข้างอย่างระมัดระวัง แสดงถึงความตื่นตัว</p>
+         </div>
+         <div class="p-4 bg-black/20 rounded-xl border-l-4 border-orange-500">
+          <h4 class="text-yellow-400 font-semibold">⚔️ ท่าต่อสู้</h4>
+          <p class="text-yellow-100 text-sm">แสดงความดุดัน กระโดด ตะปบ หมุนตัว แสดงพละกำลังของราชาแห่งป่า</p>
+         </div>
+         <div class="p-4 bg-black/20 rounded-xl border-l-4 border-yellow-500">
+          <h4 class="text-yellow-400 font-semibold">🌙 ท่าเล่นหาง</h4>
+          <p class="text-yellow-100 text-sm">เสือเล่นหางของตัวเอง แสดงความน่ารัก สร้างความบันเทิงให้ผู้ชม</p>
+         </div>
+         <div class="p-4 bg-black/20 rounded-xl border-l-4 border-green-500">
+          <h4 class="text-yellow-400 font-semibold">🎋 ท่าปีนสูง</h4>
+          <p class="text-yellow-100 text-sm">ปีนโต๊ะหรือเสา แสดงความคล่องแคล่ว ท้าทายความสามารถของผู้เชิด</p>
+         </div>
+         <div class="p-4 bg-black/20 rounded-xl border-l-4 border-pink-500">
+          <h4 class="text-yellow-400 font-semibold">🧧 ท่าคาบอั่งเปา</h4>
+          <p class="text-yellow-100 text-sm">เสือคาบซองอั่งเปาจากผู้ชม แสดงความเป็นมิตร นำโชคลาภมาให้</p>
+         </div>
+         <div class="p-4 bg-black/20 rounded-xl border-l-4 border-purple-500">
+          <h4 class="text-yellow-400 font-semibold">🎊 ท่าอวยพร</h4>
+          <p class="text-yellow-100 text-sm">โค้งคำนับ กราบไหว้ อวยพรผู้ชม สร้างสิริมงคลในเทศกาลตรุษจีน</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Performers needed -->
+      <div class="mt-8 glass-card rounded-2xl p-6">
+       <h3 class="text-2xl font-bold text-yellow-300 mb-4 text-center">ทีมผู้แสดง</h3>
+       <div class="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
+        <div class="p-4 bg-black/20 rounded-xl">
+         <div class="text-4xl mb-2">
+          🐯
+         </div>
+         <p class="text-yellow-400 font-bold">2 คน</p>
+         <p class="text-yellow-200 text-sm">ผู้เชิดเสือ</p>
+        </div>
+        <div class="p-4 bg-black/20 rounded-xl">
+         <div class="text-4xl mb-2">
+          🥁
+         </div>
+         <p class="text-yellow-400 font-bold">1 คน</p>
+         <p class="text-yellow-200 text-sm">มือกลอง</p>
+        </div>
+        <div class="p-4 bg-black/20 rounded-xl">
+         <div class="text-4xl mb-2">
+          🔔
+         </div>
+         <p class="text-yellow-400 font-bold">1-2 คน</p>
+         <p class="text-yellow-200 text-sm">มือฆ้อง/ฉาบ</p>
+        </div>
+        <div class="p-4 bg-black/20 rounded-xl">
+         <div class="text-4xl mb-2">
+          🎭
+         </div>
+         <p class="text-yellow-400 font-bold">1-2 คน</p>
+         <p class="text-yellow-200 text-sm">ตัวตลก/นำขบวน</p>
+        </div>
+        <div class="p-4 bg-black/20 rounded-xl">
+         <div class="text-4xl mb-2">
+          👔
+         </div>
+         <p class="text-yellow-400 font-bold">2-3 คน</p>
+         <p class="text-yellow-200 text-sm">ผู้ช่วย/สำรอง</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Page 4: Chinese New Year Nakhon Sawan -->
+    <section id="page-4" class="page min-h-full w-full p-8 hidden">
+     <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-8"><button onclick="prevPage()" class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-600 to-yellow-700 hover:from-yellow-500 hover:to-yellow-600 text-white rounded-full transition-all transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+        </svg> ย้อนกลับ </button>
+       <h2 class="text-3xl md:text-4xl font-bold text-yellow-400 text-center">ตรุษจีนนครสวรรค์</h2><button onclick="nextPage()" class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white rounded-full transition-all transform hover:scale-105"> ถัดไป 
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg></button>
+      </div><!-- Hero Banner -->
+      <div class="glass-card rounded-2xl p-8 mb-8 text-center relative overflow-hidden">
+       <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 left-0 w-32 h-32 bg-red-500 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-40 h-40 bg-yellow-500 rounded-full blur-3xl"></div>
+       </div>
+       <h3 class="text-3xl md:text-4xl font-bold shimmer-text mb-2">งานตรุษจีนนครสวรรค์</h3>
+       <p class="chinese-font text-2xl text-yellow-400 mb-2">那空沙旺春节庆典</p>
+       <p class="text-yellow-200 text-lg">🏮 งานตรุษจีนที่ยิ่งใหญ่ที่สุดในประเทศไทย 🏮</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+       <div class="space-y-6">
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-2xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-3xl">📜</span> ประวัติงานตรุษจีน</h3>
+         <p class="text-yellow-100 leading-relaxed mb-3">งานตรุษจีนนครสวรรค์จัดขึ้นมากว่า <strong class="text-yellow-400">100 ปี</strong> ถือเป็นงานเทศกาลตรุษจีนที่ใหญ่และมีชื่อเสียงที่สุดในประเทศไทย</p>
+         <p class="text-yellow-100 leading-relaxed">เริ่มจากการรวมตัวของชุมชนชาวจีน 5 ภาษา ได้แก่ <span class="text-red-400">แต้จิ๋ว</span>, <span class="text-orange-400">ฮกเกี้ยน</span>, <span class="text-yellow-400">ไหหลำ</span>, <span class="text-green-400">กวางตุ้ง</span> และ <span class="text-blue-400">แคะ</span></p>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-2xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-3xl">📍</span> สถานที่จัดงาน</h3>
+         <div class="space-y-3 text-yellow-100">
+          <p>📌 <strong>ตลาดปากน้ำโพ</strong> - ศูนย์กลางการค้าชุมชนจีน</p>
+          <p>📌 <strong>ศาลเจ้าพ่อเทพารักษ์</strong> - จุดสักการะหลัก</p>
+          <p>📌 <strong>ถนนโกสีย์</strong> - ถนนสายหลักของงาน</p>
+          <p>📌 <strong>เกาะยม</strong> - พิธีอัญเชิญเจ้าพ่อ-เจ้าแม่</p>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-2xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-3xl">🐯</span> บทบาทเสือไหหลำในงาน</h3>
+         <p class="text-yellow-100 leading-relaxed">การแสดงเสือไหหลำเป็นไฮไลท์สำคัญของงาน โดยจะนำขบวนแห่ในพิธีอัญเชิญ เจ้าพ่อ-เจ้าแม่ปากน้ำโพ และแสดงให้ผู้คนรับชมตลอดเส้นทางขบวนแห่</p>
+         <p class="text-yellow-100 leading-relaxed mt-2">ถือเป็นการแสดงที่ <strong class="text-yellow-400">หาดูได้ยาก</strong> เพราะมีเพียงนครสวรรค์เท่านั้นที่ยังคงสืบสานประเพณีนี้อย่างสมบูรณ์</p>
+        </div>
+       </div>
+       <div class="space-y-6">
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-2xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-3xl">🎪</span> กิจกรรมในงาน</h3>
+         <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 bg-black/20 rounded-lg text-center"><span class="text-2xl">🐉</span>
+           <p class="text-yellow-200 text-sm mt-1">มังกรทอง</p>
+          </div>
+          <div class="p-3 bg-black/20 rounded-lg text-center"><span class="text-2xl">🦁</span>
+           <p class="text-yellow-200 text-sm mt-1">สิงโตหลากสี</p>
+          </div>
+          <div class="p-3 bg-black/20 rounded-lg text-center"><span class="text-2xl">🐯</span>
+           <p class="text-yellow-200 text-sm mt-1">เสือไหหลำ</p>
+          </div>
+          <div class="p-3 bg-black/20 rounded-lg text-center"><span class="text-2xl">🎆</span>
+           <p class="text-yellow-200 text-sm mt-1">พลุดอกไม้ไฟ</p>
+          </div>
+          <div class="p-3 bg-black/20 rounded-lg text-center"><span class="text-2xl">🏮</span>
+           <p class="text-yellow-200 text-sm mt-1">โคมไฟนับหมื่น</p>
+          </div>
+          <div class="p-3 bg-black/20 rounded-lg text-center"><span class="text-2xl">🎭</span>
+           <p class="text-yellow-200 text-sm mt-1">งิ้ว/การแสดง</p>
+          </div>
+          <div class="p-3 bg-black/20 rounded-lg text-center"><span class="text-2xl">🍜</span>
+           <p class="text-yellow-200 text-sm mt-1">อาหารจีน</p>
+          </div>
+          <div class="p-3 bg-black/20 rounded-lg text-center"><span class="text-2xl">🛍️</span>
+           <p class="text-yellow-200 text-sm mt-1">ตลาดนัด</p>
+          </div>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-2xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-3xl">📅</span> ช่วงเวลาจัดงาน</h3>
+         <div class="space-y-3">
+          <div class="flex justify-between items-center p-3 bg-black/20 rounded-lg"><span class="text-yellow-200">ระยะเวลา</span> <span class="text-yellow-400 font-bold">15 วัน 15 คืน</span>
+          </div>
+          <div class="flex justify-between items-center p-3 bg-black/20 rounded-lg"><span class="text-yellow-200">ช่วงเวลา</span> <span class="text-yellow-400 font-bold">ม.ค. - ก.พ.</span>
+          </div>
+          <div class="flex justify-between items-center p-3 bg-black/20 rounded-lg"><span class="text-yellow-200">ผู้เข้าชม/ปี</span> <span class="text-yellow-400 font-bold">500,000+ คน</span>
+          </div>
+          <div class="flex justify-between items-center p-3 bg-black/20 rounded-lg"><span class="text-yellow-200">เงินหมุนเวียน</span> <span class="text-yellow-400 font-bold">100+ ล้านบาท</span>
+          </div>
+         </div>
+        </div><!-- Festival illustration -->
+        <div class="glass-card rounded-2xl p-4 flex justify-center">
+         <svg viewbox="0 0 300 150" class="w-full max-w-md"><!-- Background --> <rect width="300" height="150" fill="#1a0505" /> <!-- Lanterns --> <g class="lantern-swing" style="transform-origin: 50px 10px;">
+           <ellipse cx="50" cy="40" rx="15" ry="20" fill="#c41e3a" />
+           <rect x="45" y="15" width="10" height="8" fill="#ffd700" />
+           <text x="50" y="45" text-anchor="middle" fill="#ffd700" font-size="10" class="chinese-font">
+            春
+           </text>
+          </g> <g class="lantern-swing" style="transform-origin: 150px 10px; animation-delay: 0.5s;">
+           <ellipse cx="150" cy="35" rx="18" ry="25" fill="#c41e3a" />
+           <rect x="144" y="5" width="12" height="10" fill="#ffd700" />
+           <text x="150" y="42" text-anchor="middle" fill="#ffd700" font-size="14" class="chinese-font">
+            福
+           </text>
+          </g> <g class="lantern-swing" style="transform-origin: 250px 10px; animation-delay: 1s;">
+           <ellipse cx="250" cy="40" rx="15" ry="20" fill="#c41e3a" />
+           <rect x="245" y="15" width="10" height="8" fill="#ffd700" />
+           <text x="250" y="45" text-anchor="middle" fill="#ffd700" font-size="10" class="chinese-font">
+            禄
+           </text>
+          </g> <!-- Temple silhouette --> <path d="M100 150 L100 100 L120 80 L150 60 L180 80 L200 100 L200 150" fill="#2d0a0a" stroke="#ffd700" stroke-width="1" /> <path d="M130 150 L130 110 L150 95 L170 110 L170 150" fill="#1a0505" stroke="#ffd700" stroke-width="1" /> <!-- Stars/fireworks --> <circle cx="30" cy="80" r="2" fill="#ffd700" class="glow-animation" /> <circle cx="270" cy="70" r="2" fill="#ff6b6b" class="glow-animation" style="animation-delay: 0.3s;" /> <circle cx="80" cy="90" r="1.5" fill="#ffd700" class="glow-animation" style="animation-delay: 0.6s;" /> <circle cx="220" cy="85" r="1.5" fill="#ff6b6b" class="glow-animation" style="animation-delay: 0.9s;" />
+         </svg>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Page 5: Gallery -->
+    <section id="page-5" class="page min-h-full w-full p-8 hidden">
+     <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-8"><button onclick="prevPage()" class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-600 to-yellow-700 hover:from-yellow-500 hover:to-yellow-600 text-white rounded-full transition-all transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+        </svg> ย้อนกลับ </button>
+       <h2 class="text-3xl md:text-4xl font-bold text-yellow-400 text-center">แกลเลอรี่</h2><button onclick="goToPage(0)" class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white rounded-full transition-all transform hover:scale-105"> หน้าแรก 
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg></button>
+      </div>
+      <p class="text-center text-yellow-200 mb-8">ภาพบรรยากาศการแสดงเสือไหหลำและงานตรุษจีนนครสวรรค์</p><!-- SVG Gallery -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Gallery Item 1: Tiger Performance -->
+       <div class="glass-card rounded-2xl overflow-hidden group hover:scale-105 transition-transform duration-300">
+       <div class="img1"><img src="img/LINE_ALBUM_2369_260302_1.jpg" alt=""></div>
+        <div class="p-4">
+         <h4 class="text-yellow-300 font-semibold">การแสดงบนเวที</h4>
+         <p class="text-yellow-100 text-sm">เสือไหหลำแสดงท่าทางอันสง่างามบนเวทีกลาง</p>
+        </div>
+       </div><!-- Gallery Item 2: Parade -->
+       <div class="glass-card rounded-2xl overflow-hidden group hover:scale-105 transition-transform duration-300">
+        <div class="img1"><img src="img/LINE_ALBUM_2369_260302_2.jpg" alt=""></div>
+        <div class="p-4">
+         <h4 class="text-yellow-300 font-semibold">ขบวนแห่</h4>
+         <p class="text-yellow-100 text-sm">เสือไหหลำนำขบวนแห่ผ่านถนนในเมือง</p>
+        </div>
+       </div><!-- Gallery Item 3: Training -->
+       <div class="glass-card rounded-2xl overflow-hidden group hover:scale-105 transition-transform duration-300">
+        <div class="img1"><img src="img/LINE_ALBUM_2369_260302_3.jpg" alt=""></div>
+        <div class="p-4">
+         <h4 class="text-yellow-300 font-semibold">การฝึกซ้อม</h4>
+         <p class="text-yellow-100 text-sm">สมาชิกชมรมฝึกซ้อมท่าเชิดเสืออย่างสม่ำเสมอ</p>
+        </div>
+       </div><!-- Gallery Item 4: Drums -->
+       <div class="glass-card rounded-2xl overflow-hidden group hover:scale-105 transition-transform duration-300">
+        <div class="img1"><img src="img/LINE_ALBUM_2369_260302_4.jpg" alt=""></div>
+        <div class="p-4">
+         <h4 class="text-yellow-300 font-semibold">เครื่องดนตรี</h4>
+         <p class="text-yellow-100 text-sm">กลอง ฆ้อง ฉาบ สร้างจังหวะเร้าใจ</p>
+        </div>
+       </div><!-- Gallery Item 5: Temple -->
+       <div class="glass-card rounded-2xl overflow-hidden group hover:scale-105 transition-transform duration-300">
+        <div class="img1"><img src="img/LINE_ALBUM_2369_260302_5.jpg" alt=""></div>
+        <div class="p-4">
+         <h4 class="text-yellow-300 font-semibold">ศาลเจ้า</h4>
+         <p class="text-yellow-100 text-sm">ศาลเจ้าพ่อเทพารักษ์ จุดศูนย์กลางของงาน</p>
+        </div>
+       </div><!-- Gallery Item 6: Night Festival -->
+       <div class="glass-card rounded-2xl overflow-hidden group hover:scale-105 transition-transform duration-300">
+        <div class="img1"><img src="img/LINE_ALBUM_2369_260302_6.jpg" alt=""></div>
+        <div class="p-4">
+         <h4 class="text-yellow-300 font-semibold">บรรยากาศยามค่ำคืน</h4>
+         <p class="text-yellow-100 text-sm">โคมไฟนับหมื่นดวงส่องสว่างในยามราตรี</p>
+        </div>
+       </div>
+      </div><!-- Contact/Credits -->
+      <div class="mt-12 glass-card rounded-2xl p-8 text-center">
+       <h3 class="text-2xl font-bold text-yellow-300 mb-4">🐯 ขอบคุณที่เยี่ยมชม 🐯</h3>
+       <p class="text-yellow-100 mb-4">ชมรมลูกหลานไหหลำปากน้ำโพ<br>
+         สืบสานศิลปวัฒนธรรมการเชิดเสือไหหลำ</p>
+       <div class="flex justify-center gap-4 flex-wrap"><span class="px-4 py-2 bg-red-900/50 rounded-full text-yellow-200 text-sm">📍 นครสวรรค์</span> <span class="px-4 py-2 bg-red-900/50 rounded-full text-yellow-200 text-sm">🎊 ตรุษจีนทุกปี</span> <span class="px-4 py-2 bg-red-900/50 rounded-full text-yellow-200 text-sm">🐯 เสือไหหลำแท้</span>
+       </div>
+       <div class="mt-6 pt-6 border-t border-yellow-800/30">
+        <p class="chinese-font text-3xl text-yellow-400">恭喜发财 🧧 万事如意</p>
+        <p class="text-yellow-200 mt-2">กงสี่ฟาไฉ 🎉 หวันซื่อหรูอี้</p>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div>
+  </div>
+  <script>
+    // Configuration
+    const defaultConfig = {
+      main_title: 'เสือไหหลำ นครสวรรค์',
+      subtitle: 'ชมรมลูกหลานไหหลำปากน้ำโพ',
+      background_color: '#1a0a0a',
+      primary_color: '#ffd700',
+      accent_color: '#c41e3a',
+      text_color: '#fef3c7',
+      secondary_color: '#8b0000'
+    };
+
+    let currentPage = 0;
+    const totalPages = 6;
+
+    // Page navigation functions
+    function showPage(pageNum) {
+      document.querySelectorAll('.page').forEach((page, index) => {
+        if (index === pageNum) {
+          page.classList.remove('hidden');
+          page.classList.add('page-enter');
+        } else {
+          page.classList.add('hidden');
+          page.classList.remove('page-enter');
+        }
+      });
+      
+      // Update navigation dots
+      document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+        if (index === pageNum) {
+          dot.classList.add('bg-yellow-400', 'scale-125');
+          dot.classList.remove('bg-yellow-600');
+        } else {
+          dot.classList.remove('bg-yellow-400', 'scale-125');
+          dot.classList.add('bg-yellow-600');
+        }
+      });
+      
+      currentPage = pageNum;
+    }
+
+    function nextPage() {
+      if (currentPage < totalPages - 1) {
+        showPage(currentPage + 1);
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        showPage(currentPage - 1);
+      }
+    }
+
+    function goToPage(pageNum) {
+      if (pageNum >= 0 && pageNum < totalPages) {
+        showPage(pageNum);
+      }
+    }
+
+    // Element SDK Integration
+    async function onConfigChange(config) {
+      const mainTitle = document.getElementById('main-title');
+      const subtitle = document.getElementById('subtitle');
+      
+      if (mainTitle) {
+        mainTitle.textContent = config.main_title || defaultConfig.main_title;
+      }
+      if (subtitle) {
+        subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+      }
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ accent_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['main_title', config.main_title || defaultConfig.main_title],
+        ['subtitle', config.subtitle || defaultConfig.subtitle]
+      ]);
+    }
+
+    // Initialize
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Show first page
+    showPage(0);
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        nextPage();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        prevPage();
+      } else if (e.key >= '1' && e.key <= '6') {
+        goToPage(parseInt(e.key) - 1);
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d276080157ed32f',t:'MTc3MTg1NjU2My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
